@@ -1,0 +1,11 @@
+---
+/** A window of the IDE. The loop is loaded when it comes near and plays only in view. */
+interface Props { media: string; name: string; alt: string; still?: boolean; eager?: boolean; manual?: boolean; class?: string }
+const { media, name, alt, still, eager, manual, class: extra } = Astro.props;
+---
+<div class:list={['shot', extra]} data-shot={name}>
+  {still
+    ? <img src={`${media}${name}.webp`} alt={alt} width="1920" height="1200" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <video data-src={`${media}${name}.mp4`} data-manual={manual} poster={eager ? `${media}${name}.webp` : undefined} data-poster={`${media}${name}.webp`}
+        width="1920" height="1200" muted loop={!manual} playsinline preload="none" aria-label={alt} role="img"></video>}
+</div>

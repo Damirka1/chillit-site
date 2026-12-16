@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from './Shot.astro';
+import { languages, links, type Texts } from '../i18n/texts';
+interface Props { t: Texts }
+const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const media = `${base}media/${t.lang}/`;
+---
+<Base t={t}>
+  <header class="bar">
+    <a class="brand" href={base + (t.lang === 'ru' ? '' : 'en/')} aria-label={t.nav.home}>
+      <img src={`${base}icon.webp`} alt="" width="34" height="34" /><span>Chill<b>it</b> IDE</span>
+    </a>
+    <nav>
+      <a href={base + t.other.path} hreflang={t.lang === 'ru' ? 'en' : 'ru'}>{t.other.label}</a>
+      <a class="pill" href="#get">{t.nav.download}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="orb" role="img" aria-label={t.hero.orb}>
+        <canvas aria-hidden="true"></canvas>
+        <p class="orb-word" aria-hidden="true">{t.hero.phases.map((word, i) => <span class:list={[{ on: i === 0 }]}>{word}</span>)}</p>
+        <p class="orb-count" aria-hidden="true">{[4, 7, 8].map((n, i) => <span class:list={[{ on: i === 0 }]}>{n}</span>)}</p>
+      </div>
+      <div class="hero-text">
+        <h1>{t.hero.title.map((line) => <><span>{line}</span>{' '}</>)}</h1>
+        <p class="lead">{t.hero.text}</p>
+        <div class="actions">
+          <a class="button" href="#get">{t.hero.download}</a>
+          <button class="button quiet" type="button" data-film><svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 1.4v11.2c0 .9 1 1.4 1.7.9l9.2-5.6c.7-.4.7-1.4 0-1.8L1.7.5C1 0 0 .5 0 1.4Z" fill="currentColor"/></svg>{t.hero.film}<small>{t.hero.length}</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="window"><Shot media={media} name="running" alt={t.hero.window} eager /></section>
+
+    <section class="work" aria-label={t.work.label} style={`--steps:${t.work.steps.length}`}>
+      <div class="stage">
+        <ol>
+          {t.work.steps.map((step, i) => (
+            <li class:list={[{ on: i === 0 }]}>
+              <h2><button type="button" data-step={i}>{step.word}</button></h2>
+              <div class="fold"><p>{step.text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div class="camera">
+          {t.work.steps.map((step, i) => <Shot media={media} name={step.shot} alt={step.alt} class={`view ${step.shot}${i === 0 ? ' on' : ''}`} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="debug">
+      <div class="debug-text">
+        <h2>{t.debug.title}</h2>
+        <p>{t.debug.text}</p>
+      </div>
+      <div class="debug-view">
+        <Shot media={media} name="debugging" alt={t.debug.alt} manual />
+        <div class="stepper">
+          <button class="button light" type="button" data-again={t.debug.again} data-next={t.debug.step}>{t.debug.step}</button>
+          <p aria-live="polite" data-states={JSON.stringify(t.debug.states)}>{t.debug.states[0]}</p>
+        </div>
+      </div>
+      <p class="debug-note">{t.debug.note}</p>
+    </section>
+
+    <section class="tasks">
+      <div class="task one">
+        <div class="say"><h2>{t.tasks.title}</h2><p>{t.tasks.text}</p></div>
+        <Shot media={media} name="kanban" alt={t.tasks.kanban} />
+      </div>
+      <div class="task two">
+        <Shot media={media} name="gantt" alt={t.tasks.gantt} />
+        <div class="say"><h2>{t.tasks.title2}</h2><p>{t.tasks.text2}</p></div>
+      </div>
+    </section>
+
+    <section class="commit">
+      <Shot media={media} name="committing" alt={t.commit.alt} />
+      <div class="say"><h2>{t.commit.title}</h2><p>{t.commit.text}</p></div>
+    </section>
+
+    <section class="languages">
+      <div class="say"><h2>{t.languages.title}</h2></div>
+      <div class="languages-row">
+        <ul>{languages.map((name, i) => <li><button type="button" class:list={[{ on: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-language={i}>{name}</button></li>)}</ul>
+        <div class="pictures">{languages.map((name, i) => <Shot media={media} name={`language-${i}`} alt={`${t.languages.alt} ${name}`} still class={i === 0 ? 'on' : ''} />)}</div>
+      </div>
+      <p class="languages-note">{t.languages.text}</p>
+    </section>
+
+    <section class="speed">
+      <div class="speed-text">
+        <h2><span class="number" data-number={t.speed.number}>{t.speed.number}</span><span class="unit">{t.speed.unit}</span>{' '}<span class="rest">{t.speed.title}</span></h2>
+        <div class="try"><button class="button" type="button" data-launch>{t.speed.run}</button><p>{t.speed.text}</p></div>
+      </div>
+      <div class="desk"><Shot media={media} name="typing" alt={t.speed.alt} still /></div>
+      <p class="fine">{t.speed.note}</p>
+    </section>
+
+    <section class="native">
+      <div class="half mac"><p>{t.native.left.map((w) => <><span>{w}</span>{' '}</>)}</p></div>
+      <div class="half win"><p>{t.native.right.map((w) => <><span>{w}</span>{' '}</>)}</p></div>
+      <p class="native-text">{t.native.text}</p>
+    </section>
+
+    <section class="get" id="get">
+      <img src={`${base}icon.webp`} alt="" width="112" height="112" loading="lazy" />
+      <h2>{t.get.title}</h2>
+      <p class="lead">{t.get.text}</p>
+      <div class="downloads">
+        <a data-os="mac" href={links.mac}><b>{t.get.mac}</b><span>{t.get.macNote}</span></a>
+        <a data-os="windows" href={links.windows}><b>{t.get.windows}</b><span>{t.get.windowsNote}</span></a>
+      </div>
+      <p class="zip"><a href={links.zip}>{t.get.zip}</a></p>
+      <div class="first">
+        <h3>{t.get.first}</h3>
+        <p>{t.get.why}</p>
+        <p data-os="mac">{t.get.macHow}</p>
+        <p data-os="windows">{t.get.windowsHow}</p>
+      </div>
+      <footer><span>Just Chill It.</span><a href={links.notes}>{t.foot.notes}</a><a href={links.github}>{t.foot.source}</a></footer>
+    </section>
+  </main>
+
+  <dialog class="film" aria-label={t.film.label}>
+    <button type="button" data-close aria-label={t.film.close}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <video controls playsinline preload="none" data-film-src={`${base}media/film.mp4`} width="1920" height="1080"></video>
+  </dialog>
+  <script>import '../scripts/site.ts';</script>
+</Base>
