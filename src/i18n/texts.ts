@@ -1,12 +1,18 @@
-const release = 'https://github.com/Damirka1/ChillIt-IDE/releases/download/v0.6.0';
+const release = 'https://github.com/Damirka1/ChillIt-IDE/releases/download/v0.8.0';
 
 export const links = {
-  mac: `${release}/ChillIt-0.6.0-arm64.dmg`,
-  windows: `${release}/ChillIt-0.6.0-windows-x64-setup.exe`,
-  zip: `${release}/ChillIt-0.6.0-windows-x64.zip`,
-  notes: 'https://github.com/Damirka1/ChillIt-IDE/releases/tag/v0.6.0',
+  mac: `${release}/ChillIt-0.8.0-arm64.dmg`,
+  windows: `${release}/ChillIt-0.8.0-windows-x64-setup.exe`,
+  zip: `${release}/ChillIt-0.8.0-windows-x64.zip`,
+  linux: `${release}/ChillIt-0.8.0-linux-x64.AppImage`,
+  tar: `${release}/ChillIt-0.8.0-linux-x64.tar.gz`,
+  notes: 'https://github.com/Damirka1/ChillIt-IDE/releases/tag/v0.8.0',
   github: 'https://github.com/Damirka1/ChillIt-IDE',
 };
+
+/** The documentation pages and their paths after the language prefix. */
+export const pages = { how: 'how-it-works/', models: 'models/', openproject: 'openproject/' } as const;
+export type Page = keyof typeof pages;
 
 /** The order of the pictures language-0 … language-7. */
 export const languages = ['Swift', 'Kotlin', 'C#', 'C++', 'Python', 'TypeScript', 'Java', 'CSS'];
@@ -14,12 +20,13 @@ export const languages = ['Swift', 'Kotlin', 'C#', 'C++', 'Python', 'TypeScript'
 const ru = {
   lang: 'ru',
   title: 'Chillit IDE: код на выдохе',
-  description: 'Быстрая родная среда разработки для macOS и Windows. Код, телефон, задачи и ИИ в одном окне.',
+  description: 'Быстрая родная среда разработки для macOS, Windows и Linux. Код, телефон, задачи и ИИ в одном окне.',
   other: { label: 'English', path: 'en/' },
-  nav: { download: 'Скачать', home: 'Chillit IDE, на главную' },
+  nav: { download: 'Скачать', home: 'Chillit IDE, на главную', more: 'Ещё', docs: { how: 'Как устроено', models: 'Свои модели', openproject: 'OpenProject' } },
+  more: { ask: 'Подключить свою модель', tasks: 'Подключить OpenProject', native: 'Как это устроено' },
   hero: {
     title: ['Код', 'на выдохе.'],
-    text: 'Chillit IDE: быстрая родная среда разработки для macOS и Windows. Код, телефон, задачи и ИИ в одном окне.',
+    text: 'Chillit IDE: быстрая родная среда разработки для macOS, Windows и Linux. Код, телефон, задачи и ИИ в одном окне.',
     download: 'Скачать бету', film: 'Смотреть ролик', length: '1:06',
     phases: ['Вдох', 'Пауза', 'Выдох'], orb: 'Шар дышит по схеме 4‑7‑8', window: 'Окно Chillit IDE: код на Kotlin и приложение на экране телефона',
   },
@@ -50,28 +57,30 @@ const ru = {
     number: '0,14', unit: 'с', title: 'от запуска до готового окна.', run: 'Запустить', text: 'Нажмите, и окно откроется ровно за столько.',
     note: 'Медиана 10 запусков релизной сборки, Mac на Apple M4 с 16 ГБ памяти, декабрь 2026.', alt: 'Готовое к работе окно IDE',
   },
-  native: { left: ['macOS.', 'Metal.'], right: ['Windows.', 'Vulkan.'], text: 'Всё родное, на Swift. Интерфейс рисует видеокарта, без браузера внутри.' },
+  native: { left: ['macOS.', 'Metal.'], right: ['Windows, Linux.', 'Vulkan.'], text: 'Всё родное, на Swift. Интерфейс рисует видеокарта, без браузера внутри.' },
   get: {
-    title: 'Скачайте и выдохните.', text: 'Сейчас это бета 0.6.0, она бесплатна.',
-    mac: 'Для macOS', macNote: 'macOS 26, Apple Silicon, 475 МБ', windows: 'Для Windows', windowsNote: 'Windows x64, 310 МБ', zip: 'Для Windows есть и архив без установки',
+    title: 'Скачайте и выдохните.', text: 'Сейчас это бета 0.8.0, она бесплатна.',
+    mac: 'Для macOS', macNote: 'macOS 26, Apple Silicon, 475 МБ', windows: 'Для Windows', windowsNote: 'Windows x64, 310 МБ', zip: 'Архив для Windows без установки', linux: 'Для Linux', linuxNote: 'Linux x64, AppImage, 505 МБ', tar: 'Архив tar.gz для Linux',
     first: 'Первый запуск',
     why: 'Бета ещё не подписана сертификатом, поэтому система спросит, доверяете ли вы ей.',
     macHow: 'macOS: откройте приложение и закройте предупреждение. Затем в «Системных настройках» выберите «Конфиденциальность и безопасность» и нажмите «Всё равно открыть».',
     windowsHow: 'Windows: в синем окне нажмите «Подробнее», затем «Выполнить в любом случае».',
+    linuxHow: 'Linux: разрешите файлу запуск (chmod +x) и откройте его. Нужен драйвер видеокарты с Vulkan. Если AppImage не стартует, поставьте libfuse2 или возьмите архив tar.gz.',
   },
-  foot: { notes: 'Что нового в 0.6.0', source: 'GitHub' },
+  foot: { notes: 'Что нового в 0.8.0', source: 'GitHub', docs: 'Как это устроено' },
   film: { close: 'Закрыть', label: 'Ролик о Chillit IDE' },
 };
 
 const en: typeof ru = {
   lang: 'en',
   title: 'Chillit IDE: code on the exhale',
-  description: 'A fast native IDE for macOS and Windows. Code, phone, tasks and AI in one window.',
+  description: 'A fast native IDE for macOS, Windows and Linux. Code, phone, tasks and AI in one window.',
   other: { label: 'Русский', path: '' },
-  nav: { download: 'Download', home: 'Chillit IDE, home' },
+  nav: { download: 'Download', home: 'Chillit IDE, home', more: 'More', docs: { how: 'How it works', models: 'Your models', openproject: 'OpenProject' } },
+  more: { ask: 'Connect your own model', tasks: 'Connect OpenProject', native: 'How it works' },
   hero: {
     title: ['Code on', 'the exhale.'],
-    text: 'Chillit IDE is a fast native IDE for macOS and Windows. Code, phone, tasks and AI in one window.',
+    text: 'Chillit IDE is a fast native IDE for macOS, Windows and Linux. Code, phone, tasks and AI in one window.',
     download: 'Download the beta', film: 'Watch the film', length: '1:06, in Russian',
     phases: ['Inhale', 'Hold', 'Exhale'], orb: 'The orb breathes 4‑7‑8', window: 'The Chillit IDE window: Kotlin code and the app on a phone screen',
   },
@@ -102,16 +111,17 @@ const en: typeof ru = {
     number: '0.14', unit: 's', title: 'from launch to a ready window.', run: 'Launch', text: 'Press it, and the window opens in exactly that time.',
     note: 'Median of 10 launches of a release build, Apple M4 Mac with 16 GB of memory, December 2026.', alt: 'An IDE window ready for work',
   },
-  native: { left: ['macOS.', 'Metal.'], right: ['Windows.', 'Vulkan.'], text: 'All native, in Swift. The graphics card draws the interface, with no browser inside.' },
+  native: { left: ['macOS.', 'Metal.'], right: ['Windows, Linux.', 'Vulkan.'], text: 'All native, in Swift. The graphics card draws the interface, with no browser inside.' },
   get: {
-    title: 'Download and exhale.', text: 'This is beta 0.6.0, and it is free.',
-    mac: 'For macOS', macNote: 'macOS 26, Apple silicon, 475 MB', windows: 'For Windows', windowsNote: 'Windows x64, 310 MB', zip: 'There is also a Windows zip without setup',
+    title: 'Download and exhale.', text: 'This is beta 0.8.0, and it is free.',
+    mac: 'For macOS', macNote: 'macOS 26, Apple silicon, 475 MB', windows: 'For Windows', windowsNote: 'Windows x64, 310 MB', zip: 'Windows zip without setup', linux: 'For Linux', linuxNote: 'Linux x64, AppImage, 505 MB', tar: 'Linux tar.gz archive',
     first: 'First launch',
     why: 'The beta is not signed with a certificate yet, so the system asks whether you trust it.',
     macHow: 'macOS: open the app and close the warning. Then go to System Settings, Privacy & Security, and press Open Anyway.',
     windowsHow: 'Windows: press More info in the blue window, then Run anyway.',
+    linuxHow: 'Linux: allow the file to run (chmod +x) and open it. You need a graphics driver with Vulkan. If the AppImage does not start, install libfuse2 or take the tar.gz archive.',
   },
-  foot: { notes: 'What is new in 0.6.0', source: 'GitHub' },
+  foot: { notes: 'What is new in 0.8.0', source: 'GitHub', docs: 'How it works' },
   film: { close: 'Close', label: 'The Chillit IDE film' },
 };
 

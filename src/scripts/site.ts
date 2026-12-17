@@ -106,7 +106,7 @@ if (launch && desk && number) {
 }
 
 // Downloads: the visitor's own system first.
-const os = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'mac' : /Win/.test(navigator.userAgent) ? 'windows' : '';
+const os = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'mac' : /Win/.test(navigator.userAgent) ? 'windows' : /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : '';
 if (os) document.documentElement.dataset.os = os;
 
 // The film

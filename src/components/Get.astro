@@ -1,0 +1,32 @@
+---
+/** Download and exhale: the blue end of every page. */
+import { links, pages, type Texts } from '../i18n/texts';
+interface Props { t: Texts }
+const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = base + (t.lang === 'ru' ? '' : 'en/');
+---
+<section class="get" id="get">
+  <img src={`${base}icon.webp`} alt="" width="112" height="112" loading="lazy" />
+  <h2>{t.get.title}</h2>
+  <p class="lead">{t.get.text}</p>
+  <div class="downloads">
+    <a data-os="mac" href={links.mac}><b>{t.get.mac}</b><span>{t.get.macNote}</span></a>
+    <a data-os="windows" href={links.windows}><b>{t.get.windows}</b><span>{t.get.windowsNote}</span></a>
+    <a data-os="linux" href={links.linux}><b>{t.get.linux}</b><span>{t.get.linuxNote}</span></a>
+  </div>
+  <p class="zip"><a href={links.zip}>{t.get.zip}</a><a href={links.tar}>{t.get.tar}</a></p>
+  <div class="first">
+    <h3>{t.get.first}</h3>
+    <p>{t.get.why}</p>
+    <p data-os="mac">{t.get.macHow}</p>
+    <p data-os="windows">{t.get.windowsHow}</p>
+    <p data-os="linux">{t.get.linuxHow}</p>
+  </div>
+  <footer>
+    <span>Just Chill It.</span>
+    <a href={home + pages.how}>{t.foot.docs}</a>
+    <a href={links.notes}>{t.foot.notes}</a>
+    <a href={links.github}>{t.foot.source}</a>
+  </footer>
+</section>

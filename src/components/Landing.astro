@@ -1,22 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
-import { languages, links, type Texts } from '../i18n/texts';
+import Bar from './Bar.astro';
+import Get from './Get.astro';
+import Go from './Go.astro';
+import { languages, pages, type Texts } from '../i18n/texts';
 interface Props { t: Texts }
 const { t } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const media = `${base}media/${t.lang}/`;
+const home = base + (t.lang === 'ru' ? '' : 'en/');
 ---
 <Base t={t}>
-  <header class="bar">
-    <a class="brand" href={base + (t.lang === 'ru' ? '' : 'en/')} aria-label={t.nav.home}>
-      <img src={`${base}icon.webp`} alt="" width="34" height="34" /><span>Chill<b>it</b> IDE</span>
-    </a>
-    <nav>
-      <a href={base + t.other.path} hreflang={t.lang === 'ru' ? 'en' : 'ru'}>{t.other.label}</a>
-      <a class="pill" href="#get">{t.nav.download}</a>
-    </nav>
-  </header>
+  <Bar t={t} />
 
   <main>
     <section class="hero">
@@ -43,7 +39,7 @@ const media = `${base}media/${t.lang}/`;
           {t.work.steps.map((step, i) => (
             <li class:list={[{ on: i === 0 }]}>
               <h2><button type="button" data-step={i}>{step.word}</button></h2>
-              <div class="fold"><p>{step.text}</p></div>
+              <div class="fold"><div><p>{step.text}</p>{i === 1 && <Go href={home + pages.models}>{t.more.ask}</Go>}</div></div>
             </li>
           ))}
         </ol>
@@ -70,7 +66,7 @@ const media = `${base}media/${t.lang}/`;
 
     <section class="tasks">
       <div class="task one">
-        <div class="say"><h2>{t.tasks.title}</h2><p>{t.tasks.text}</p></div>
+        <div class="say"><h2>{t.tasks.title}</h2><p>{t.tasks.text}</p><Go href={home + pages.openproject}>{t.more.tasks}</Go></div>
         <Shot media={media} name="kanban" alt={t.tasks.kanban} />
       </div>
       <div class="task two">
@@ -105,26 +101,10 @@ const media = `${base}media/${t.lang}/`;
     <section class="native">
       <div class="half mac"><p>{t.native.left.map((w) => <><span>{w}</span>{' '}</>)}</p></div>
       <div class="half win"><p>{t.native.right.map((w) => <><span>{w}</span>{' '}</>)}</p></div>
-      <p class="native-text">{t.native.text}</p>
+      <p class="native-text">{t.native.text} <Go href={home + pages.how} light>{t.more.native}</Go></p>
     </section>
 
-    <section class="get" id="get">
-      <img src={`${base}icon.webp`} alt="" width="112" height="112" loading="lazy" />
-      <h2>{t.get.title}</h2>
-      <p class="lead">{t.get.text}</p>
-      <div class="downloads">
-        <a data-os="mac" href={links.mac}><b>{t.get.mac}</b><span>{t.get.macNote}</span></a>
-        <a data-os="windows" href={links.windows}><b>{t.get.windows}</b><span>{t.get.windowsNote}</span></a>
-      </div>
-      <p class="zip"><a href={links.zip}>{t.get.zip}</a></p>
-      <div class="first">
-        <h3>{t.get.first}</h3>
-        <p>{t.get.why}</p>
-        <p data-os="mac">{t.get.macHow}</p>
-        <p data-os="windows">{t.get.windowsHow}</p>
-      </div>
-      <footer><span>Just Chill It.</span><a href={links.notes}>{t.foot.notes}</a><a href={links.github}>{t.foot.source}</a></footer>
-    </section>
+    <Get t={t} />
   </main>
 
   <dialog class="film" aria-label={t.film.label}>

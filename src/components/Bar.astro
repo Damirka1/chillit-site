@@ -1,0 +1,26 @@
+---
+/** The bar on top of every page: the brand, the three guides, the other language and Download. */
+import { pages, type Page, type Texts } from '../i18n/texts';
+interface Props { t: Texts; page?: Page }
+const { t, page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = base + (t.lang === 'ru' ? '' : 'en/');
+const guides = (Object.keys(pages) as Page[]).map((key) => ({ key, href: home + pages[key], label: t.nav.docs[key] }));
+const other = base + t.other.path + (page ? pages[page] : '');
+---
+<header class:list={['bar', { docbar: page }]}>
+  <a class="brand" href={home} aria-label={t.nav.home}>
+    <img src={`${base}icon.webp`} alt="" width="34" height="34" /><span>Chill<b>it</b> IDE</span>
+  </a>
+  <nav>
+    <div class="guides">
+      {guides.map((g) => <a href={g.href} aria-current={g.key === page ? 'page' : undefined}>{g.label}</a>)}
+    </div>
+    <details class="more">
+      <summary>{t.nav.more}<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div>{guides.map((g) => <a href={g.href} aria-current={g.key === page ? 'page' : undefined}>{g.label}</a>)}</div>
+    </details>
+    <a href={other} hreflang={t.lang === 'ru' ? 'en' : 'ru'}>{t.other.label}</a>
+    <a class="pill" href="#get">{t.nav.download}</a>
+  </nav>
+</header>

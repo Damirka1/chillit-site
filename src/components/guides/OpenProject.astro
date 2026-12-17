@@ -1,0 +1,93 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import Copy from '../Copy.astro';
+import Shot from '../Shot.astro';
+import type { Texts } from '../../i18n/texts';
+import type { Docs } from '../../i18n/docs';
+interface Props { t: Texts; d: Docs }
+const { t, d } = Astro.props;
+const o = d.openproject;
+const toc = [o.role, o.features, o.safe, o.faq];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const media = `${base}media/${t.lang}/`;
+/** Plain switches and empty fields are not worth copying. */
+const quiet = new Set(['Пусто', 'Empty', 'Выключено', 'Off', 'On']);
+const ways = [
+  { id: 'oauth', label: o.admin.ways.oauth, ...o.admin.oauth, fieldsAfter: 1 },
+  { id: 'keycloak', label: o.admin.ways.keycloak, ...o.admin.keycloak, fieldsAfter: 0 },
+];
+---
+<Doc t={t} d={d} page="openproject" toc={toc}>
+  <section class="chapter" id={o.role.id}>
+    <h2>{o.role.title}</h2>
+    <div class="roles" data-tabs>
+      <div class="pills big" role="tablist">
+        <i class="glide" aria-hidden="true"></i>
+        <button type="button" role="tab" data-tab="dev" aria-selected="true">{o.role.dev}</button>
+        <button type="button" role="tab" data-tab="admin" aria-selected="false">{o.role.admin}</button>
+      </div>
+
+      <div class="role" role="tabpanel" data-panel="dev">
+        <ol class="big-steps">
+          {o.dev.steps.map((step, i) => <li><b>{i + 1}</b><h3>{step.t}</h3><p>{step.text}</p></li>)}
+        </ol>
+        <p class="callout">{o.dev.warn}</p>
+        <p class="fine-note">{o.dev.after}</p>
+      </div>
+
+      <div class="role" role="tabpanel" data-panel="admin" hidden data-tabs>
+        <div class="pills small" role="tablist">
+          <i class="glide" aria-hidden="true"></i>
+          {ways.map((way, i) => <button type="button" role="tab" data-tab={way.id} aria-selected={i === 0 ? 'true' : 'false'}>{way.label}</button>)}
+        </div>
+        {ways.map((way, i) => (
+          <div class="way" role="tabpanel" data-panel={way.id} hidden={i !== 0}>
+            <p class="way-lead">{way.lead}</p>
+            <ol class="steps">
+              {way.steps.map((step, k) => (
+                <li>
+                  <p>{step}</p>
+                  {k === way.fieldsAfter && (
+                    <div class="table">
+                      <table class="fields">
+                        <tbody>
+                          {way.fields.map(([name, value]) => (
+                            <tr><th scope="row">{name}</th><td>{quiet.has(value) ? <span class="flag">{value}</span> : <><code>{value}</code><Copy value={value} label={d.common.copy} /></>}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p class="callout">{way.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id={o.features.id}>
+    <h2>{o.features.title}</h2>
+    <div class="feature-shots">
+      <Shot media={media} name="kanban" alt={o.features.kanban} />
+      <Shot media={media} name="gantt" alt={o.features.gantt} />
+    </div>
+    <div class="cards">
+      {o.features.items.map((item) => <article><h3>{item.name}</h3><p>{item.text}</p></article>)}
+    </div>
+  </section>
+
+  <section class="safe" id={o.safe.id}>
+    <div class="safe-in">
+      <h2>{o.safe.title}</h2>
+      <dl>{o.safe.items.map((row) => <div><dt><code>{row.k}</code></dt><dd>{row.v}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="chapter" id={o.faq.id}>
+    <h2>{o.faq.title}</h2>
+    <div class="faq">{o.faq.items.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+  </section>
+</Doc>

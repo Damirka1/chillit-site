@@ -1,0 +1,6 @@
+---
+/** A quiet link to a guide: words and an arrow that leans forward on hover. */
+interface Props { href: string; light?: boolean; big?: boolean }
+const { href, light, big } = Astro.props;
+---
+<a class:list={['go', { light, big }]} href={href}><span><slot /></span><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

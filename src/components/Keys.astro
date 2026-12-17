@@ -1,0 +1,14 @@
+---
+/** Shortcuts as keycaps. `mod`, `alt` and `Shift` become ⌘, ⌥ and ⇧ on a Mac (see docs.ts). */
+import type { Key } from '../i18n/docs';
+interface Props { keys: Key[][] }
+const { keys } = Astro.props;
+const cap = (key: Key) => key === 'mod' ? { text: 'Ctrl', mac: '⌘' } : key === 'alt' ? { text: 'Alt', mac: '⌥' } : key === 'Shift' ? { text: 'Shift', mac: '⇧' } : { text: key };
+---
+{keys.length > 0 && (
+  <p class="keys">
+    {keys.map((chord) => (
+      <span class="chord">{chord.map((key) => { const c = cap(key); return <kbd data-mac={c.mac}>{c.text}</kbd>; })}</span>
+    ))}
+  </p>
+)}

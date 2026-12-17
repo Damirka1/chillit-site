@@ -1,0 +1,44 @@
+---
+/** A guide: the landing's bar and blue ending, a calm first screen, a dotted table of contents and a way to the next guide. */
+import Base from './Base.astro';
+import Bar from '../components/Bar.astro';
+import Get from '../components/Get.astro';
+import { pages, type Page, type Texts } from '../i18n/texts';
+import type { Docs } from '../i18n/docs';
+import '../styles/docs.css';
+interface Props { t: Texts; d: Docs; page: Page; toc: { id: string; nav: string }[] }
+const { t, d, page, toc } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = base + (t.lang === 'ru' ? '' : 'en/');
+const own = d[page];
+const next = d.order[(d.order.indexOf(page) + 1) % d.order.length];
+---
+<Base t={t} path={pages[page]} title={own.title} description={own.description}>
+  <Bar t={t} page={page} />
+  <main class="doc" data-page={page} data-copied={d.common.copied}>
+    <section class="doc-hero">
+      <div class="doc-orb" aria-hidden="true"><i></i></div>
+      <div class="doc-hero-text">
+        <p class="eyebrow"><a href={home}>Chillit IDE</a><span aria-hidden="true">/</span>{d.common.eyebrow}</p>
+        <h1>{own.hero.title.map((line) => <><span>{line}</span>{' '}</>)}</h1>
+        <p class="lead">{own.hero.lead}</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label={d.common.contents}>
+      <ol>{toc.map((item) => <li><a href={`#${item.id}`}><span>{item.nav}</span></a></li>)}</ol>
+    </nav>
+
+    <slot />
+
+    <section class="next">
+      <a href={home + pages[next]}>
+        <small>{d.common.next}</small>
+        <b>{t.nav.docs[next]}</b>
+        <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </main>
+  <Get t={t} />
+  <script>import '../scripts/site.ts'; import '../scripts/docs.ts';</script>
+</Base>

@@ -1,0 +1,71 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import type { Texts } from '../../i18n/texts';
+import type { Docs } from '../../i18n/docs';
+interface Props { t: Texts; d: Docs }
+const { t, d } = Astro.props;
+const h = d.how;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const toc = [h.layers, h.langs, h.split, h.store];
+---
+<Doc t={t} d={d} page="how" toc={toc}>
+  <section class="layers" id={h.layers.id} style={`--count:${h.layers.items.length}`}>
+    <div class="layers-stage" data-active="0">
+      <div class="layers-text">
+        <h2>{h.layers.title}</h2>
+        <ol>
+          {h.layers.items.map((item, i) => (
+            <li class:list={[{ on: i === 0 }]}>
+              <button type="button" data-layer={i}><small>{item.tag}</small><span>{item.name}</span></button>
+              <div class="fold"><div><p>{item.text}</p></div></div>
+            </li>
+          ))}
+        </ol>
+        <p class="hint">{h.layers.hint}</p>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="stack">
+          <div class="plate gpu" style="--i:0"><span>Metal <i>·</i> Vulkan</span></div>
+          <div class="plate wire" style="--i:1">
+            {h.layers.wire.map((name, i) => <div class={`box b${i}`}><em>{name}</em></div>)}
+          </div>
+          <div class="plate app" style="--i:2"><img src={`${base}media/${t.lang}/typing.webp`} alt="" width="1920" height="1200" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts">
+    {h.facts.map((fact) => <div><b>{fact.big}</b><p>{fact.text}</p></div>)}
+  </section>
+
+  <section class="chapter" id={h.langs.id}>
+    <h2>{h.langs.title}</h2>
+    <p class="chapter-lead">{h.langs.lead}</p>
+    <div class="table">
+      <table class="langs">
+        <thead><tr>{h.langs.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+        <tbody>
+          {h.langs.rows.map(([name, projects, server, dap]) => (
+            <tr><th scope="row">{name}</th><td>{projects}</td><td><code>{server}</code></td><td>{dap === '—' ? <span class="none">—</span> : <code>{dap}</code>}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-note">{h.langs.note}</p>
+  </section>
+
+  <section class="chapter" id={h.split.id}>
+    <h2>{h.split.title}</h2>
+    <div class="split">
+      <div class="ours"><h3>{h.split.ours.title}</h3><ul>{h.split.ours.items.map((item) => <li>{item}</li>)}</ul></div>
+      <div class="yours"><h3>{h.split.yours.title}</h3><ul>{h.split.yours.items.map((item) => <li>{item}</li>)}</ul></div>
+    </div>
+    <p class="chapter-lead wide">{h.split.text}</p>
+  </section>
+
+  <section class="chapter" id={h.store.id}>
+    <h2>{h.store.title}</h2>
+    <dl class="rows">{h.store.items.map((row) => <div><dt>{row.k}</dt><dd>{row.v}</dd></div>)}</dl>
+  </section>
+</Doc>

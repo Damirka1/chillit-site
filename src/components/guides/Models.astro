@@ -1,0 +1,98 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import Copy from '../Copy.astro';
+import Keys from '../Keys.astro';
+import type { Texts } from '../../i18n/texts';
+import type { Docs } from '../../i18n/docs';
+interface Props { t: Texts; d: Docs }
+const { t, d } = Astro.props;
+const m = d.models;
+const toc = [m.setup, m.rules, m.uses, m.sees, m.tune, m.faq];
+const f = m.setup.fields;
+const badge = (ctx: string) => { const n = Number(ctx); return n >= 1_048_576 ? `${n / 1_048_576}M` : `${n / 1024}K`; };
+---
+<Doc t={t} d={d} page="models" toc={toc}>
+  <section class="chapter" id={m.setup.id}>
+    <h2>{m.setup.title}</h2>
+    <p class="chapter-lead">{m.setup.lead}</p>
+
+    <div class="presets" data-tabs>
+      <div class="pills" role="tablist">
+        <i class="glide" aria-hidden="true"></i>
+        {m.presets.map((p, i) => <button type="button" role="tab" data-tab={p.id} aria-selected={i === 0 ? 'true' : 'false'}>{p.name}</button>)}
+      </div>
+
+      {m.presets.map((p, i) => (
+        <div class="preset" role="tabpanel" data-panel={p.id} hidden={i !== 0}>
+          <div class="settings">
+            <div class="settings-bar"><i></i><i></i><i></i><span>{m.setup.window}</span></div>
+            <dl>
+              {([[f.name, p.name], [f.url, p.url], [f.model, p.model], [f.key, p.key], [f.ctx, p.ctx]] as const).map(([label, value], k) => (
+                <div class="field">
+                  <dt>{label}</dt>
+                  <dd>
+                    {value ? <code>{value}</code> : <em>{d.common.empty}</em>}
+                    {k === 4 && <span class="badge">{badge(value)}</span>}
+                    {value && <Copy value={value} label={d.common.copy} />}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div class="settings-foot"><span class="fake-button">{m.setup.test}</span></div>
+          </div>
+          <div class="preset-side">
+            <p class="kind">{p.kind}</p>
+            <h3>{p.name}</h3>
+            <p>{p.note}</p>
+            {p.run.length > 0 && (
+              <div class="run">
+                <p class="run-label">{m.setup.run}</p>
+                {p.run.map((line) => <div class="cmd"><code><span aria-hidden="true">$ </span>{line}</code><Copy value={line} label={d.common.copy} /></div>)}
+              </div>
+            )}
+            {p.model && <p class="fine-note">{m.setup.example}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="chapter" id={m.rules.id}>
+    <h2>{m.rules.title}</h2>
+    <ol class="rules">{m.rules.items.map((rule) => <li><code>{rule.k}</code><p>{rule.v}</p></li>)}</ol>
+  </section>
+
+  <section class="chapter" id={m.uses.id}>
+    <h2>{m.uses.title}</h2>
+    <div class="cards">
+      {m.uses.items.map((item) => (
+        <article><h3>{item.name}</h3><Keys keys={item.keys} /><p>{item.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sees" id={m.sees.id}>
+    <div class="sees-in">
+      <h2>{m.sees.title}</h2>
+      <p class="chapter-lead">{m.sees.lead}</p>
+      <div class="sees-cols">
+        {[true, false].map((yes) => (
+          <div class:list={['sees-col', { no: !yes }]}>
+            <h3>{yes ? m.sees.yes : m.sees.no}</h3>
+            <ul>{m.sees.items.filter((item) => item.yes === yes).map((item) => <li>{item.text}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id={m.tune.id}>
+    <h2>{m.tune.title}</h2>
+    <dl class="rows">{m.tune.items.map((row) => <div><dt>{row.k}</dt><dd>{row.v}</dd></div>)}</dl>
+  </section>
+
+  <section class="chapter" id={m.faq.id}>
+    <h2>{m.faq.title}</h2>
+    <div class="faq">{m.faq.items.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+  </section>
+</Doc>

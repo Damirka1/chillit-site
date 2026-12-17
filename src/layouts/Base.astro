@@ -2,27 +2,28 @@
 import '@fontsource-variable/inter/opsz.css';
 import '../styles/site.css';
 import type { Texts } from '../i18n/texts';
-interface Props { t: Texts }
-const { t } = Astro.props;
+/** `path` is the page after the language prefix, such as `models/`; the landing has none. */
+interface Props { t: Texts; path?: string; title?: string; description?: string }
+const { t, path = '', title = t.title, description = t.description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const address = new URL(base + (t.lang === 'ru' ? '' : 'en/'), Astro.site);
+const address = new URL(base + (t.lang === 'ru' ? '' : 'en/') + path, Astro.site);
 ---
 <!doctype html>
 <html lang={t.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.title}</title>
-    <meta name="description" content={t.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#d8ebf8" />
     <link rel="canonical" href={address} />
-    <link rel="alternate" hreflang="ru" href={new URL(base, Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(base + 'en/', Astro.site)} />
+    <link rel="alternate" hreflang="ru" href={new URL(base + path, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(base + 'en/' + path, Astro.site)} />
     <link rel="icon" type="image/png" href={`${base}favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={address} />
     <meta property="og:image" content={new URL(base + `og-${t.lang}.jpg`, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
